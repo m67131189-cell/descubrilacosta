@@ -10,33 +10,310 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgendaRouteImport } from './routes/agenda'
+import { Route as AlojamientosRouteImport } from './routes/alojamientos'
+import { Route as BalneariosRouteImport } from './routes/balnearios'
+import { Route as ComerciosYServiciosRouteImport } from './routes/comercios-y-servicios'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as DescubriLaCostaRouteImport } from './routes/descubri-la-costa'
+import { Route as EventosRouteImport } from './routes/eventos'
+import { Route as ExperienciasRouteImport } from './routes/experiencias'
+import { Route as FolletosRouteImport } from './routes/folletos'
+import { Route as GastronomiaRouteImport } from './routes/gastronomia'
+import { Route as InformacionRouteImport } from './routes/informacion'
+import { Route as LocalidadesRouteImport } from './routes/localidades'
+import { Route as MapaTuristicoRouteImport } from './routes/mapa-turistico'
+import { Route as PlanificaTuViajeRouteImport } from './routes/planifica-tu-viaje'
+import { Route as QueHacerRouteImport } from './routes/que-hacer'
+import { Route as ServiciosRouteImport } from './routes/servicios'
+import { Route as AtractivosSlugRouteImport } from './routes/atractivos.$slug'
+import { Route as EstablecimientosSlugRouteImport } from './routes/establecimientos.$slug'
+import { Route as ExperienciasSlugRouteImport } from './routes/experiencias_.$slug'
+import { Route as ExplorarSlugRouteImport } from './routes/explorar.$slug'
+import { Route as LocalidadesSlugRouteImport } from './routes/localidades_.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgendaRoute = AgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlojamientosRoute = AlojamientosRouteImport.update({
+  id: '/alojamientos',
+  path: '/alojamientos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BalneariosRoute = BalneariosRouteImport.update({
+  id: '/balnearios',
+  path: '/balnearios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComerciosYServiciosRoute = ComerciosYServiciosRouteImport.update({
+  id: '/comercios-y-servicios',
+  path: '/comercios-y-servicios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DescubriLaCostaRoute = DescubriLaCostaRouteImport.update({
+  id: '/descubri-la-costa',
+  path: '/descubri-la-costa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventosRoute = EventosRouteImport.update({
+  id: '/eventos',
+  path: '/eventos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienciasRoute = ExperienciasRouteImport.update({
+  id: '/experiencias',
+  path: '/experiencias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FolletosRoute = FolletosRouteImport.update({
+  id: '/folletos',
+  path: '/folletos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GastronomiaRoute = GastronomiaRouteImport.update({
+  id: '/gastronomia',
+  path: '/gastronomia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InformacionRoute = InformacionRouteImport.update({
+  id: '/informacion',
+  path: '/informacion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocalidadesRoute = LocalidadesRouteImport.update({
+  id: '/localidades',
+  path: '/localidades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapaTuristicoRoute = MapaTuristicoRouteImport.update({
+  id: '/mapa-turistico',
+  path: '/mapa-turistico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanificaTuViajeRoute = PlanificaTuViajeRouteImport.update({
+  id: '/planifica-tu-viaje',
+  path: '/planifica-tu-viaje',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QueHacerRoute = QueHacerRouteImport.update({
+  id: '/que-hacer',
+  path: '/que-hacer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosRoute = ServiciosRouteImport.update({
+  id: '/servicios',
+  path: '/servicios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AtractivosSlugRoute = AtractivosSlugRouteImport.update({
+  id: '/atractivos/$slug',
+  path: '/atractivos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstablecimientosSlugRoute = EstablecimientosSlugRouteImport.update({
+  id: '/establecimientos/$slug',
+  path: '/establecimientos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienciasSlugRoute = ExperienciasSlugRouteImport.update({
+  id: '/experiencias_/$slug',
+  path: '/experiencias/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExplorarSlugRoute = ExplorarSlugRouteImport.update({
+  id: '/explorar/$slug',
+  path: '/explorar/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LocalidadesSlugRoute = LocalidadesSlugRouteImport.update({
+  id: '/localidades_/$slug',
+  path: '/localidades/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/alojamientos': typeof AlojamientosRoute
+  '/balnearios': typeof BalneariosRoute
+  '/comercios-y-servicios': typeof ComerciosYServiciosRoute
+  '/contacto': typeof ContactoRoute
+  '/descubri-la-costa': typeof DescubriLaCostaRoute
+  '/eventos': typeof EventosRoute
+  '/experiencias': typeof ExperienciasRoute
+  '/folletos': typeof FolletosRoute
+  '/gastronomia': typeof GastronomiaRoute
+  '/informacion': typeof InformacionRoute
+  '/localidades': typeof LocalidadesRoute
+  '/mapa-turistico': typeof MapaTuristicoRoute
+  '/planifica-tu-viaje': typeof PlanificaTuViajeRoute
+  '/que-hacer': typeof QueHacerRoute
+  '/servicios': typeof ServiciosRoute
+  '/atractivos/$slug': typeof AtractivosSlugRoute
+  '/establecimientos/$slug': typeof EstablecimientosSlugRoute
+  '/experiencias/$slug': typeof ExperienciasSlugRoute
+  '/explorar/$slug': typeof ExplorarSlugRoute
+  '/localidades/$slug': typeof LocalidadesSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/alojamientos': typeof AlojamientosRoute
+  '/balnearios': typeof BalneariosRoute
+  '/comercios-y-servicios': typeof ComerciosYServiciosRoute
+  '/contacto': typeof ContactoRoute
+  '/descubri-la-costa': typeof DescubriLaCostaRoute
+  '/eventos': typeof EventosRoute
+  '/experiencias': typeof ExperienciasRoute
+  '/folletos': typeof FolletosRoute
+  '/gastronomia': typeof GastronomiaRoute
+  '/informacion': typeof InformacionRoute
+  '/localidades': typeof LocalidadesRoute
+  '/mapa-turistico': typeof MapaTuristicoRoute
+  '/planifica-tu-viaje': typeof PlanificaTuViajeRoute
+  '/que-hacer': typeof QueHacerRoute
+  '/servicios': typeof ServiciosRoute
+  '/atractivos/$slug': typeof AtractivosSlugRoute
+  '/establecimientos/$slug': typeof EstablecimientosSlugRoute
+  '/experiencias/$slug': typeof ExperienciasSlugRoute
+  '/explorar/$slug': typeof ExplorarSlugRoute
+  '/localidades/$slug': typeof LocalidadesSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/alojamientos': typeof AlojamientosRoute
+  '/balnearios': typeof BalneariosRoute
+  '/comercios-y-servicios': typeof ComerciosYServiciosRoute
+  '/contacto': typeof ContactoRoute
+  '/descubri-la-costa': typeof DescubriLaCostaRoute
+  '/eventos': typeof EventosRoute
+  '/experiencias': typeof ExperienciasRoute
+  '/folletos': typeof FolletosRoute
+  '/gastronomia': typeof GastronomiaRoute
+  '/informacion': typeof InformacionRoute
+  '/localidades': typeof LocalidadesRoute
+  '/mapa-turistico': typeof MapaTuristicoRoute
+  '/planifica-tu-viaje': typeof PlanificaTuViajeRoute
+  '/que-hacer': typeof QueHacerRoute
+  '/servicios': typeof ServiciosRoute
+  '/atractivos/$slug': typeof AtractivosSlugRoute
+  '/establecimientos/$slug': typeof EstablecimientosSlugRoute
+  '/experiencias_/$slug': typeof ExperienciasSlugRoute
+  '/explorar/$slug': typeof ExplorarSlugRoute
+  '/localidades_/$slug': typeof LocalidadesSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agenda'
+    | '/alojamientos'
+    | '/balnearios'
+    | '/comercios-y-servicios'
+    | '/contacto'
+    | '/descubri-la-costa'
+    | '/eventos'
+    | '/experiencias'
+    | '/folletos'
+    | '/gastronomia'
+    | '/informacion'
+    | '/localidades'
+    | '/mapa-turistico'
+    | '/planifica-tu-viaje'
+    | '/que-hacer'
+    | '/servicios'
+    | '/atractivos/$slug'
+    | '/establecimientos/$slug'
+    | '/experiencias/$slug'
+    | '/explorar/$slug'
+    | '/localidades/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agenda'
+    | '/alojamientos'
+    | '/balnearios'
+    | '/comercios-y-servicios'
+    | '/contacto'
+    | '/descubri-la-costa'
+    | '/eventos'
+    | '/experiencias'
+    | '/folletos'
+    | '/gastronomia'
+    | '/informacion'
+    | '/localidades'
+    | '/mapa-turistico'
+    | '/planifica-tu-viaje'
+    | '/que-hacer'
+    | '/servicios'
+    | '/atractivos/$slug'
+    | '/establecimientos/$slug'
+    | '/experiencias/$slug'
+    | '/explorar/$slug'
+    | '/localidades/$slug'
+  id:
+    | '__root__'
+    | '/'
+    | '/agenda'
+    | '/alojamientos'
+    | '/balnearios'
+    | '/comercios-y-servicios'
+    | '/contacto'
+    | '/descubri-la-costa'
+    | '/eventos'
+    | '/experiencias'
+    | '/folletos'
+    | '/gastronomia'
+    | '/informacion'
+    | '/localidades'
+    | '/mapa-turistico'
+    | '/planifica-tu-viaje'
+    | '/que-hacer'
+    | '/servicios'
+    | '/atractivos/$slug'
+    | '/establecimientos/$slug'
+    | '/experiencias_/$slug'
+    | '/explorar/$slug'
+    | '/localidades_/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgendaRoute: typeof AgendaRoute
+  AlojamientosRoute: typeof AlojamientosRoute
+  BalneariosRoute: typeof BalneariosRoute
+  ComerciosYServiciosRoute: typeof ComerciosYServiciosRoute
+  ContactoRoute: typeof ContactoRoute
+  DescubriLaCostaRoute: typeof DescubriLaCostaRoute
+  EventosRoute: typeof EventosRoute
+  ExperienciasRoute: typeof ExperienciasRoute
+  FolletosRoute: typeof FolletosRoute
+  GastronomiaRoute: typeof GastronomiaRoute
+  InformacionRoute: typeof InformacionRoute
+  LocalidadesRoute: typeof LocalidadesRoute
+  MapaTuristicoRoute: typeof MapaTuristicoRoute
+  PlanificaTuViajeRoute: typeof PlanificaTuViajeRoute
+  QueHacerRoute: typeof QueHacerRoute
+  ServiciosRoute: typeof ServiciosRoute
+  AtractivosSlugRoute: typeof AtractivosSlugRoute
+  EstablecimientosSlugRoute: typeof EstablecimientosSlugRoute
+  ExperienciasSlugRoute: typeof ExperienciasSlugRoute
+  ExplorarSlugRoute: typeof ExplorarSlugRoute
+  LocalidadesSlugRoute: typeof LocalidadesSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +325,179 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agenda': {
+      id: '/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AgendaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alojamientos': {
+      id: '/alojamientos'
+      path: '/alojamientos'
+      fullPath: '/alojamientos'
+      preLoaderRoute: typeof AlojamientosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/balnearios': {
+      id: '/balnearios'
+      path: '/balnearios'
+      fullPath: '/balnearios'
+      preLoaderRoute: typeof BalneariosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comercios-y-servicios': {
+      id: '/comercios-y-servicios'
+      path: '/comercios-y-servicios'
+      fullPath: '/comercios-y-servicios'
+      preLoaderRoute: typeof ComerciosYServiciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/descubri-la-costa': {
+      id: '/descubri-la-costa'
+      path: '/descubri-la-costa'
+      fullPath: '/descubri-la-costa'
+      preLoaderRoute: typeof DescubriLaCostaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/eventos': {
+      id: '/eventos'
+      path: '/eventos'
+      fullPath: '/eventos'
+      preLoaderRoute: typeof EventosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiencias': {
+      id: '/experiencias'
+      path: '/experiencias'
+      fullPath: '/experiencias'
+      preLoaderRoute: typeof ExperienciasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/folletos': {
+      id: '/folletos'
+      path: '/folletos'
+      fullPath: '/folletos'
+      preLoaderRoute: typeof FolletosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/gastronomia': {
+      id: '/gastronomia'
+      path: '/gastronomia'
+      fullPath: '/gastronomia'
+      preLoaderRoute: typeof GastronomiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/informacion': {
+      id: '/informacion'
+      path: '/informacion'
+      fullPath: '/informacion'
+      preLoaderRoute: typeof InformacionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/localidades': {
+      id: '/localidades'
+      path: '/localidades'
+      fullPath: '/localidades'
+      preLoaderRoute: typeof LocalidadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mapa-turistico': {
+      id: '/mapa-turistico'
+      path: '/mapa-turistico'
+      fullPath: '/mapa-turistico'
+      preLoaderRoute: typeof MapaTuristicoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planifica-tu-viaje': {
+      id: '/planifica-tu-viaje'
+      path: '/planifica-tu-viaje'
+      fullPath: '/planifica-tu-viaje'
+      preLoaderRoute: typeof PlanificaTuViajeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/que-hacer': {
+      id: '/que-hacer'
+      path: '/que-hacer'
+      fullPath: '/que-hacer'
+      preLoaderRoute: typeof QueHacerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios': {
+      id: '/servicios'
+      path: '/servicios'
+      fullPath: '/servicios'
+      preLoaderRoute: typeof ServiciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/atractivos/$slug': {
+      id: '/atractivos/$slug'
+      path: '/atractivos/$slug'
+      fullPath: '/atractivos/$slug'
+      preLoaderRoute: typeof AtractivosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/establecimientos/$slug': {
+      id: '/establecimientos/$slug'
+      path: '/establecimientos/$slug'
+      fullPath: '/establecimientos/$slug'
+      preLoaderRoute: typeof EstablecimientosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/experiencias_/$slug': {
+      id: '/experiencias_/$slug'
+      path: '/experiencias/$slug'
+      fullPath: '/experiencias/$slug'
+      preLoaderRoute: typeof ExperienciasSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explorar/$slug': {
+      id: '/explorar/$slug'
+      path: '/explorar/$slug'
+      fullPath: '/explorar/$slug'
+      preLoaderRoute: typeof ExplorarSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/localidades_/$slug': {
+      id: '/localidades_/$slug'
+      path: '/localidades/$slug'
+      fullPath: '/localidades/$slug'
+      preLoaderRoute: typeof LocalidadesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgendaRoute: AgendaRoute,
+  AlojamientosRoute: AlojamientosRoute,
+  BalneariosRoute: BalneariosRoute,
+  ComerciosYServiciosRoute: ComerciosYServiciosRoute,
+  ContactoRoute: ContactoRoute,
+  DescubriLaCostaRoute: DescubriLaCostaRoute,
+  EventosRoute: EventosRoute,
+  ExperienciasRoute: ExperienciasRoute,
+  FolletosRoute: FolletosRoute,
+  GastronomiaRoute: GastronomiaRoute,
+  InformacionRoute: InformacionRoute,
+  LocalidadesRoute: LocalidadesRoute,
+  MapaTuristicoRoute: MapaTuristicoRoute,
+  PlanificaTuViajeRoute: PlanificaTuViajeRoute,
+  QueHacerRoute: QueHacerRoute,
+  ServiciosRoute: ServiciosRoute,
+  AtractivosSlugRoute: AtractivosSlugRoute,
+  EstablecimientosSlugRoute: EstablecimientosSlugRoute,
+  ExperienciasSlugRoute: ExperienciasSlugRoute,
+  ExplorarSlugRoute: ExplorarSlugRoute,
+  LocalidadesSlugRoute: LocalidadesSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

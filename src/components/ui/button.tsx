@@ -9,6 +9,8 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
+        hero: "border border-inverse/60 bg-transparent text-inverse hover:bg-inverse/15",
+        coastal: "bg-inverse text-ocean hover:bg-inverse/90",
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

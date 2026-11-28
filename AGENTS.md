@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,4 +28,13 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
+
+## Application architecture
+
+- Keep verified tourism content in browser-safe data modules separate from page components, so new listings do not require layout changes.
+- Load Leaflet dynamically behind ClientOnly because its imports depend on the browser DOM.
+- Keep named sections and entity details in separate TanStack routes; preserve previous published paths with redirects.
+- Use asset pointer JSON imports for destination photography, so media remains managed by the project asset service.
+- Keep director information source-linked and do not turn locality reference coordinates into establishment navigation pins.
