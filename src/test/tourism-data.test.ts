@@ -36,6 +36,14 @@ describe("Verified tourist content", () => {
       "Av. Costanera Nº 2429",
     );
   });
+  it("keeps every record of the six official directories", () => {
+    const count = (c: string) => establishments.filter((x) => x.category === c).length;
+    expect(establishments.length).toBe(518);
+    expect(count("Agencias de viajes")).toBe(9);
+    expect(count("Campings")).toBe(21);
+    expect(establishments.filter((x) => x.directory === "balnearios").length).toBe(50);
+    expect(new Set(establishments.map((x) => x.slug)).size).toBe(establishments.length);
+  });
   it("searches localities and establishments without requiring accents", () => {
     expect(searchItems("Mar de Ajo", "Localidades").map((x) => x.slug)).toEqual(["mar-de-ajo"]);
     expect(searchItems("Costanera Mar", "Hoteles").map((x) => x.slug)).toEqual(["costanera-mar"]);

@@ -332,6 +332,8 @@ export const mapCategories = [
   "Servicios de emergencia",
 ];
 export const directoryCategories: Record<string, string[]> = {
+  balnearios: ["Balnearios"],
+  agencias: ["Agencias de viajes"],
   gastronomia: [
     "Restaurantes",
     "Cafeterías",
@@ -368,6 +370,8 @@ export const directoryLinks: Record<string, string> = {
   Cabañas: official + "/hoteleria/",
   "Apart hoteles": official + "/hoteleria/",
   Campings: official + "/a-campings/",
+  Balnearios: official + "/a-balnearios/",
+  "Agencias de viajes": official + "/a-agencias/",
   Inmobiliarias: official + "/a-inmobiliarias/",
   "Alquileres temporarios": official + "/a-inmobiliarias/",
   "Servicios para turistas": official + "/servicios/",

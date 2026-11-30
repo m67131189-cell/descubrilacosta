@@ -1,6 +1,7 @@
 # Portal turístico La Costa
-- [ ] Incorporar los eventos, fiestas y propuestas de los seis PDF adjuntos, sin duplicar páginas repetidas.
-- [ ] Conectar fichas individuales, filtros, calendario, buscador y mapa con la misma información de la guía.
-- [ ] Comprobar fechas, datos pendientes, navegación y presentación en celular y computadora.
-- [ ] Aplicar la confirmación del usuario: diciembre de 2026; febrero y marzo de 2027.
-- [ ] Ampliar el directorio oficial y habilitar administración privada según los documentos de ampliación, en una implementación posterior a la agenda.
+- [x] Agenda Verano 2026-2027 conectada (fichas, filtros y calendario).
+- [x] Directorio oficial completo (restaurantes, cafeterías, balnearios, hoteles, campings, agencias) con directorio por localidad.
+- [ ] Ubicar establecimientos en el mapa: espera coordenadas verificadas (la fuente oficial no las publica).
+- [ ] Ampliar con Google Maps: espera la clave de Google Places del usuario.
+- [ ] Base de datos y panel de administración privado: implementación posterior.
+- [ ] Servicios útiles (salud, farmacias, emergencias, transporte) y páginas SEO por localidad y categoría.

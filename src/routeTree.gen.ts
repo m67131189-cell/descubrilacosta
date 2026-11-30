@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgenciasDeViajesRouteImport } from './routes/agencias-de-viajes'
 import { Route as AgendaRouteImport } from './routes/agenda'
 import { Route as AlojamientosRouteImport } from './routes/alojamientos'
 import { Route as BalneariosRouteImport } from './routes/balnearios'
@@ -36,6 +37,11 @@ import { Route as LocalidadesSlugRouteImport } from './routes/localidades_.$slug
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgenciasDeViajesRoute = AgenciasDeViajesRouteImport.update({
+  id: '/agencias-de-viajes',
+  path: '/agencias-de-viajes',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AgendaRoute = AgendaRouteImport.update({
@@ -151,6 +157,7 @@ const LocalidadesSlugRoute = LocalidadesSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agencias-de-viajes': typeof AgenciasDeViajesRoute
   '/agenda': typeof AgendaRoute
   '/alojamientos': typeof AlojamientosRoute
   '/balnearios': typeof BalneariosRoute
@@ -176,6 +183,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agencias-de-viajes': typeof AgenciasDeViajesRoute
   '/agenda': typeof AgendaRoute
   '/alojamientos': typeof AlojamientosRoute
   '/balnearios': typeof BalneariosRoute
@@ -202,6 +210,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agencias-de-viajes': typeof AgenciasDeViajesRoute
   '/agenda': typeof AgendaRoute
   '/alojamientos': typeof AlojamientosRoute
   '/balnearios': typeof BalneariosRoute
@@ -229,6 +238,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/agencias-de-viajes'
     | '/agenda'
     | '/alojamientos'
     | '/balnearios'
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/agencias-de-viajes'
     | '/agenda'
     | '/alojamientos'
     | '/balnearios'
@@ -279,6 +290,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/agencias-de-viajes'
     | '/agenda'
     | '/alojamientos'
     | '/balnearios'
@@ -305,6 +317,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgenciasDeViajesRoute: typeof AgenciasDeViajesRoute
   AgendaRoute: typeof AgendaRoute
   AlojamientosRoute: typeof AlojamientosRoute
   BalneariosRoute: typeof BalneariosRoute
@@ -336,6 +349,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agencias-de-viajes': {
+      id: '/agencias-de-viajes'
+      path: '/agencias-de-viajes'
+      fullPath: '/agencias-de-viajes'
+      preLoaderRoute: typeof AgenciasDeViajesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/agenda': {
@@ -497,6 +517,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgenciasDeViajesRoute: AgenciasDeViajesRoute,
   AgendaRoute: AgendaRoute,
   AlojamientosRoute: AlojamientosRoute,
   BalneariosRoute: BalneariosRoute,

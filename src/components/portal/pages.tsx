@@ -16,6 +16,11 @@ import {
   Car,
   ShieldCheck,
   FileText,
+  Mail,
+  Umbrella,
+  Plane,
+  Tent,
+  Coffee,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Cover, ResultCard, LocalitySelect, PhotoCard } from "./shared";
@@ -231,6 +236,7 @@ export function DetailPage({ item }: { item: TourismItem }) {
             </div>
           )}
         </div>
+        {isLocal && <LocalityDirectory locality={item.name} />}
         {related.length > 0 && (
           <div className="mt-16">
             <div className="section-heading">
@@ -270,18 +276,20 @@ export function DirectoryPage({ kind }: { kind: string }) {
   const [query, setQuery] = useState("");
   const [locality, setLocality] = useState("Todas");
   const [category, setCategory] = useState("Todas");
-  const title =
+  const [limit, setLimit] = useState(24);
+  const meta = directoryMeta[kind];
+  const title = meta?.title ?? (
     kind === "gastronomia"
       ? "Sabores para disfrutar frente al mar"
       : kind === "alojamientos"
         ? "Tu lugar para descansar"
-        : "Conocé los negocios de nuestra comunidad";
-  const description =
+        : "Conocé los negocios de nuestra comunidad");
+  const description = meta?.description ?? (
     kind === "gastronomia"
       ? "Cocina local, un café sin apuro y sabores que también son parte del viaje."
       : kind === "alojamientos"
         ? "Frente al mar, en el bosque o cerca de todo. Encontrá dónde disfrutar tu próxima estadía."
-        : "Comercios, emprendimientos y servicios para disfrutar La Costa y acompañar a quienes la hacen única.";
+        : "Comercios, emprendimientos y servicios para disfrutar La Costa y acompañar a quienes la hacen única.");
   const results = establishments.filter(
     (x) =>
       x.directory === kind &&
@@ -289,21 +297,23 @@ export function DirectoryPage({ kind }: { kind: string }) {
       (category === "Todas" || x.category === category) &&
       normalize(x.name + " " + x.address).includes(normalize(query)),
   );
-  const categories = directoryCategories[kind] ?? [];
+  const present = [...new Set(establishments.filter((x) => x.directory === kind).map((x) => x.category))];
+  const categories = present.length ? present : (directoryCategories[kind] ?? []);
   return (
     <>
       <Cover
         title={title}
         description={description}
         image={
-          kind === "gastronomia"
+          meta?.image ?? (kind === "gastronomia"
             ? images.food
             : kind === "alojamientos"
               ? images.east
-              : images.lucila
+              : images.lucila)
         }
       />
       <section className="container-wide section-space">
+        {kind === "comercios-y-servicios" && <ServicesHub />}
         <div className="filter-bar">
           <input
             className="filter-input flex-1"
@@ -329,11 +339,14 @@ export function DirectoryPage({ kind }: { kind: string }) {
           {results.length} establecimientos publicados · Información del directorio oficial
         </p>
         <div className="result-grid">
-          {results.map((item) => (
+          {results.slice(0, limit).map((item) => (
             <article className="result-card" key={item.slug}>
               <div className="flex items-center gap-3 text-primary mb-6">
-                {kind === "alojamientos" ? <BedDouble size={27} /> : <Utensils size={27} />}
-                <span className="eyebrow">{item.category}</span>
+                <CategoryIcon category={item.category} />
+                <span className="eyebrow">
+                  {item.category}
+                  {item.subcategory ? " · " + item.subcategory : ""}
+                </span>
               </div>
               <Link to="/establecimientos/$slug" params={{ slug: item.slug }}>
                 <h3>{item.name}</h3>
@@ -343,15 +356,36 @@ export function DirectoryPage({ kind }: { kind: string }) {
                 {item.locality}
                 <br />
                 {item.address}
+                {item.phone && (
+                  <>
+                    <br />
+                    <Phone className="inline mr-1" size={13} />
+                    {item.phone}
+                  </>
+                )}
               </p>
-              <Button variant="link" asChild className="px-0">
-                <Link to="/establecimientos/$slug" params={{ slug: item.slug }}>
-                  Ver información y contacto <ArrowUpRight />
-                </Link>
-              </Button>
+              <div className="flex flex-wrap gap-x-4">
+                <Button variant="link" asChild className="px-0">
+                  <Link to="/establecimientos/$slug" params={{ slug: item.slug }}>
+                    Ver ficha <ArrowUpRight />
+                  </Link>
+                </Button>
+                <Button variant="link" asChild className="px-0">
+                  <a href={directionsUrl(item.address, item.locality)} target="_blank" rel="noreferrer">
+                    Cómo llegar <MapPin />
+                  </a>
+                </Button>
+              </div>
             </article>
           ))}
         </div>
+        {results.length > limit && (
+          <div className="mt-10 text-center">
+            <Button variant="outline" onClick={() => setLimit(limit + 48)}>
+              Mostrar más ({results.length - limit} restantes)
+            </Button>
+          </div>
+        )}
         {!results.length && (
           <Empty
             title={
@@ -409,7 +443,7 @@ export function EstablishmentPage({ item }: { item: Establishment }) {
       <section className="container-wide section-space">
         <div className="detail-content">
           <Button variant="link" asChild className="px-0">
-            <Link to={item.directory === "gastronomia" ? "/gastronomia" : "/alojamientos"}>
+            <Link to={backPath[item.directory] ?? "/gastronomia"}>
               <ChevronLeft />
               Volver al directorio
             </Link>
@@ -419,12 +453,25 @@ export function EstablishmentPage({ item }: { item: Establishment }) {
             <MapPin className="inline mr-2" size={18} />
             {item.address}, {item.locality}
           </p>
+          {item.subcategory && <p className="mt-4">Categoría: {item.subcategory}</p>}
           {item.phone && (
             <p className="mt-4">
               <Phone className="inline mr-2" size={18} />
-              <a href={"tel:" + item.phone.replace(/\D/g, "")}>{item.phone}</a>
+              {item.phone}
             </p>
           )}
+          {item.email && (
+            <p className="mt-4">
+              <Mail className="inline mr-2" size={18} />
+              {item.email.split(" / ").map((e, i) => (
+                <span key={e}>
+                  {i > 0 && " · "}
+                  <a href={"mailto:" + e}>{e}</a>
+                </span>
+              ))}
+            </p>
+          )}
+          {item.notes && <p className="mt-4 text-muted-foreground">{item.notes}</p>}
           <div className="detail-links">
             {item.whatsapp && (
               <Button asChild>
@@ -446,6 +493,13 @@ export function EstablishmentPage({ item }: { item: Establishment }) {
                 <a href={item.instagram} target="_blank" rel="noreferrer">
                   <Instagram />
                   Instagram
+                </a>
+              </Button>
+            )}
+            {item.facebook && (
+              <Button variant="outline" asChild>
+                <a href={item.facebook} target="_blank" rel="noreferrer">
+                  Facebook <ArrowUpRight />
                 </a>
               </Button>
             )}
@@ -934,5 +988,99 @@ export function BrochuresPage() {
         </div>
       </section>
     </>
+  );
+}
+
+const backPath: Record<string, "/gastronomia" | "/alojamientos" | "/balnearios" | "/agencias-de-viajes"> = {
+  gastronomia: "/gastronomia",
+  alojamientos: "/alojamientos",
+  balnearios: "/balnearios",
+  agencias: "/agencias-de-viajes",
+};
+const directoryMeta: Record<string, { title: string; description: string; image: string }> = {
+  balnearios: {
+    title: "Todos los servicios a la orilla del mar",
+    description: "Balnearios y paradores publicados por Turismo La Costa en cada localidad.",
+    image: images.coast,
+  },
+  agencias: {
+    title: "Profesionales del turismo",
+    description: "Agencias y empresas de viajes y turismo registradas en La Costa.",
+    image: images.camino,
+  },
+};
+function CategoryIcon({ category }: { category: string }) {
+  const Icon =
+    category === "Cafeterías"
+      ? Coffee
+      : category === "Balnearios"
+        ? Umbrella
+        : category === "Agencias de viajes"
+          ? Plane
+          : category === "Campings"
+            ? Tent
+            : category === "Restaurantes"
+              ? Utensils
+              : BedDouble;
+  return <Icon size={27} />;
+}
+const hubCards = [
+  { label: "Dónde comer", category: "Restaurantes", to: "/gastronomia", image: images.food, text: "Restaurantes, pizzerías y parrillas de cada localidad." },
+  { label: "Cafeterías", category: "Cafeterías", to: "/gastronomia", image: images.cafe, text: "Un café, una merienda o un desayuno frente al mar." },
+  { label: "Dónde alojarse", category: "Hoteles", to: "/alojamientos", image: images.east, text: "Hoteles, hosterías y apart hoteles registrados." },
+  { label: "Campings", category: "Campings", to: "/alojamientos", image: images.woods, text: "Campings entre médanos y bosques." },
+  { label: "Balnearios", category: "Balnearios", to: "/balnearios", image: images.coast, text: "Servicios de playa en toda la costa." },
+  { label: "Agencias de viajes", category: "Agencias de viajes", to: "/agencias-de-viajes", image: images.camino, text: "Profesionales para organizar tu viaje." },
+] as const;
+function ServicesHub() {
+  return (
+    <div className="mb-16">
+      <h2 className="section-title mb-6">Explorá los servicios de La Costa</h2>
+      <div className="result-grid">
+        {hubCards.map((c) => (
+          <Link key={c.label} to={c.to} className="result-card">
+            {c.image && <img src={c.image} alt={c.label} loading="lazy" />}
+            <span className="eyebrow">
+              {establishments.filter((x) => x.category === c.category || (c.category === "Hoteles" && x.category === "Apart hoteles")).length} establecimientos
+            </span>
+            <h3>{c.label}</h3>
+            <p>{c.text}</p>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
+function LocalityDirectory({ locality }: { locality: string }) {
+  const list = establishments.filter((x) => x.locality === locality);
+  const groups = [...new Set(list.map((x) => x.category))];
+  return (
+    <div className="mt-16">
+      <h2 className="section-title mb-3">Directorio de {locality}</h2>
+      <p className="text-muted-foreground mb-8">
+        {list.length
+          ? `${list.length} establecimientos publicados por Turismo La Costa para esta localidad.`
+          : "Turismo La Costa todavía no publica establecimientos para esta localidad en sus directorios."}
+      </p>
+      {groups.map((g) => (
+        <details key={g} className="mb-4 border-b pb-4" open={groups.length <= 2}>
+          <summary className="cursor-pointer font-semibold text-lg flex items-center gap-3">
+            <CategoryIcon category={g} /> {g} ({list.filter((x) => x.category === g).length})
+          </summary>
+          <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {list
+              .filter((x) => x.category === g)
+              .map((x) => (
+                <li key={x.slug} className="min-w-0">
+                  <Link to="/establecimientos/$slug" params={{ slug: x.slug }} className="font-medium hover:text-primary">
+                    {x.name}
+                  </Link>
+                  <span className="block text-sm text-muted-foreground truncate">{x.address}</span>
+                </li>
+              ))}
+          </ul>
+        </details>
+      ))}
+    </div>
   );
 }

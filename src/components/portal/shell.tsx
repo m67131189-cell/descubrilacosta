@@ -13,6 +13,8 @@ const nav = [
   { name: "Experiencias", to: "/experiencias" },
   { name: "Gastronomía", to: "/gastronomia" },
   { name: "Alojamientos", to: "/alojamientos" },
+  { name: "Balnearios", to: "/balnearios" },
+  { name: "Agencias de viajes", to: "/agencias-de-viajes" },
   { name: "Comercios y servicios", to: "/comercios-y-servicios" },
   { name: "Mapa turístico", to: "/mapa-turistico" },
   { name: "Agenda", to: "/agenda" },

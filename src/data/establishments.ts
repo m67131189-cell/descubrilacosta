@@ -6,140 +6,46 @@ export interface Establishment {
   category: string;
   locality: string;
   address: string;
-  phone?: string;
-  website?: string;
-  instagram?: string;
-  whatsapp?: string;
+  phone?: string | undefined;
+  website?: string | undefined;
+  instagram?: string | undefined;
+  facebook?: string | undefined;
+  email?: string | undefined;
+  subcategory?: string | undefined;
+  notes?: string | undefined;
+  whatsapp?: string | undefined;
   source: string;
   directory: string;
 }
-const restaurantSource = "https://lacosta.tur.ar/restaurantes/";
-const hotelSource = "https://lacosta.tur.ar/a-hoteles/";
-export const establishments: Establishment[] = [
-  {
-    name: "El Águila",
-    slug: "el-aguila",
-    description: "Restaurante y bar incluido en el directorio oficial de Turismo La Costa.",
-    image: "",
-    category: "Restaurantes",
-    locality: "San Clemente del Tuyú",
-    address: "Costanera N° 1729",
-    phone: "2252 520858",
-    instagram: "https://www.instagram.com/hotelaguiladeltuyu/",
-    source: restaurantSource,
-    directory: "gastronomia",
-  },
-  {
-    name: "La Cafetería",
-    slug: "la-cafeteria",
-    description: "Propuesta gastronómica publicada en el listado oficial de San Clemente del Tuyú.",
-    image: "",
-    category: "Cafeterías",
-    locality: "San Clemente del Tuyú",
-    address: "Av. Naval N° 4196",
-    phone: "2252 418447",
-    instagram: "https://www.instagram.com/lacafeteriadesancle/",
-    source: restaurantSource,
-    directory: "gastronomia",
-  },
-  {
-    name: "Center Pizza",
-    slug: "center-pizza",
-    description: "Establecimiento gastronómico del directorio oficial de Turismo La Costa.",
-    image: "",
-    category: "Restaurantes",
-    locality: "San Clemente del Tuyú",
-    address: "Calle 63 N° 112",
-    phone: "2252 518621",
-    instagram: "https://www.instagram.com/centerpizza1992",
-    source: restaurantSource,
-    directory: "gastronomia",
-  },
-  {
-    name: "Pascual",
-    slug: "pascual",
-    description: "Propuesta gastronómica de Las Toninas publicada en el directorio oficial.",
-    image: "",
-    category: "Restaurantes",
-    locality: "Las Toninas",
-    address: "Calle 26 N° 531",
-    phone: "2246 503039",
-    instagram: "https://www.instagram.com/pizzeria_pascual26",
-    source: restaurantSource,
-    directory: "gastronomia",
-  },
-  {
-    name: "Verace",
-    slug: "verace",
-    description: "Establecimiento gastronómico de Santa Teresita incluido en el listado oficial.",
-    image: "",
-    category: "Restaurantes",
-    locality: "Santa Teresita",
-    address: "Av. 32 N° 627",
-    phone: "2246 537438",
-    instagram: "https://www.instagram.com/verace_pizza/",
-    source: restaurantSource,
-    directory: "gastronomia",
-  },
-  {
-    name: "Duke",
-    slug: "duke",
-    description: "Establecimiento de Santa Teresita publicado por Turismo La Costa.",
-    image: "",
-    category: "Restaurantes",
-    locality: "Santa Teresita",
-    address: "Calle 2 N° 540",
-    phone: "2246 557192",
-    instagram: "https://www.instagram.com/duke_santateresita/",
-    source: restaurantSource,
-    directory: "gastronomia",
-  },
-  {
-    name: "Costanera Mar",
-    slug: "costanera-mar",
-    description:
-      "Hotel incluido en el registro oficial de alojamientos de San Clemente del Tuyú. Consultá servicios, tarifas y disponibilidad directamente.",
-    image: "",
-    category: "Hoteles",
-    locality: "San Clemente del Tuyú",
-    address: "Av. Costanera Nº 2429",
-    phone: "02252 521110",
-    whatsapp: "5492252475147",
-    website: "http://www.hotelcostaneramar.com.ar/",
-    source: hotelSource,
-    directory: "alojamientos",
-  },
-  {
-    name: "Fontainebleau",
-    slug: "fontainebleau",
-    description:
-      "Alojamiento publicado en la guía oficial de La Costa. Confirmá servicios y disponibilidad con el establecimiento.",
-    image: "",
-    category: "Hoteles",
-    locality: "San Clemente del Tuyú",
-    address: "Calle 3 Nº 2290",
-    phone: "02252 421187",
-    whatsapp: "5492252511950",
-    website: "http://www.granhotelfontainebleau.com/",
-    source: hotelSource,
-    directory: "alojamientos",
-  },
-  {
-    name: "Minerva Apart Hotel",
-    slug: "minerva-apart-hotel",
-    description:
-      "Apart hotel incluido en el listado oficial de San Clemente del Tuyú. Contactá al prestador para organizar tu estadía.",
-    image: "",
-    category: "Apart hoteles",
-    locality: "San Clemente del Tuyú",
-    address: "Calle 3 Nº 2173",
-    phone: "02252 527227",
-    whatsapp: "5491153373711",
-    website: "http://www.apart-hotelminerva.com/",
-    source: hotelSource,
-    directory: "alojamientos",
-  },
-];
+import { officialRows } from "./official-directory.generated";
+export const officialBase = "https://lacosta.tur.ar/";
+export const directoryOf = (file: string) =>
+  file === "a-balnearios"
+    ? "balnearios"
+    : file === "a-agencias"
+      ? "agencias"
+      : file === "a-hoteles" || file === "a-campings"
+        ? "alojamientos"
+        : "gastronomia";
+export const establishments: Establishment[] = officialRows.map((r) => ({
+  name: r.n,
+  slug: r.s,
+  description: `${r.sub ? r.sub + " · " : ""}${r.c} de ${r.l} publicado en el directorio oficial de Turismo La Costa.`,
+  image: "",
+  category: r.c,
+  subcategory: r.sub,
+  locality: r.l,
+  address: r.a,
+  phone: r.p,
+  email: r.e,
+  website: r.w,
+  instagram: r.ig,
+  facebook: r.fb,
+  whatsapp: r.wa,
+  notes: r.x,
+  source: officialBase + r.f + "/",
+  directory: directoryOf(r.f),
+}));
 export const tourismOffices = [
   {
     locality: "San Clemente del Tuyú",

@@ -38,3 +38,4 @@ use the editor.
 - Keep named sections and entity details in separate TanStack routes; preserve previous published paths with redirects.
 - Use asset pointer JSON imports for destination photography, so media remains managed by the project asset service.
 - Keep director information source-linked and do not turn locality reference coordinates into establishment navigation pins.
+- Official establishments live in src/data/official-directory.generated.ts, extracted from the six lacosta.tur.ar directories; regenerate it from the source instead of hand-editing rows.
