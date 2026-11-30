@@ -26,6 +26,7 @@ import { Route as MapaTuristicoRouteImport } from './routes/mapa-turistico'
 import { Route as PlanificaTuViajeRouteImport } from './routes/planifica-tu-viaje'
 import { Route as QueHacerRouteImport } from './routes/que-hacer'
 import { Route as ServiciosRouteImport } from './routes/servicios'
+import { Route as AgendaSlugRouteImport } from './routes/agenda_.$slug'
 import { Route as AtractivosSlugRouteImport } from './routes/atractivos.$slug'
 import { Route as EstablecimientosSlugRouteImport } from './routes/establecimientos.$slug'
 import { Route as ExperienciasSlugRouteImport } from './routes/experiencias_.$slug'
@@ -117,6 +118,11 @@ const ServiciosRoute = ServiciosRouteImport.update({
   path: '/servicios',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgendaSlugRoute = AgendaSlugRouteImport.update({
+  id: '/agenda_/$slug',
+  path: '/agenda/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AtractivosSlugRoute = AtractivosSlugRouteImport.update({
   id: '/atractivos/$slug',
   path: '/atractivos/$slug',
@@ -161,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/planifica-tu-viaje': typeof PlanificaTuViajeRoute
   '/que-hacer': typeof QueHacerRoute
   '/servicios': typeof ServiciosRoute
+  '/agenda/$slug': typeof AgendaSlugRoute
   '/atractivos/$slug': typeof AtractivosSlugRoute
   '/establecimientos/$slug': typeof EstablecimientosSlugRoute
   '/experiencias/$slug': typeof ExperienciasSlugRoute
@@ -185,6 +192,7 @@ export interface FileRoutesByTo {
   '/planifica-tu-viaje': typeof PlanificaTuViajeRoute
   '/que-hacer': typeof QueHacerRoute
   '/servicios': typeof ServiciosRoute
+  '/agenda/$slug': typeof AgendaSlugRoute
   '/atractivos/$slug': typeof AtractivosSlugRoute
   '/establecimientos/$slug': typeof EstablecimientosSlugRoute
   '/experiencias/$slug': typeof ExperienciasSlugRoute
@@ -210,6 +218,7 @@ export interface FileRoutesById {
   '/planifica-tu-viaje': typeof PlanificaTuViajeRoute
   '/que-hacer': typeof QueHacerRoute
   '/servicios': typeof ServiciosRoute
+  '/agenda_/$slug': typeof AgendaSlugRoute
   '/atractivos/$slug': typeof AtractivosSlugRoute
   '/establecimientos/$slug': typeof EstablecimientosSlugRoute
   '/experiencias_/$slug': typeof ExperienciasSlugRoute
@@ -236,6 +245,7 @@ export interface FileRouteTypes {
     | '/planifica-tu-viaje'
     | '/que-hacer'
     | '/servicios'
+    | '/agenda/$slug'
     | '/atractivos/$slug'
     | '/establecimientos/$slug'
     | '/experiencias/$slug'
@@ -260,6 +270,7 @@ export interface FileRouteTypes {
     | '/planifica-tu-viaje'
     | '/que-hacer'
     | '/servicios'
+    | '/agenda/$slug'
     | '/atractivos/$slug'
     | '/establecimientos/$slug'
     | '/experiencias/$slug'
@@ -284,6 +295,7 @@ export interface FileRouteTypes {
     | '/planifica-tu-viaje'
     | '/que-hacer'
     | '/servicios'
+    | '/agenda_/$slug'
     | '/atractivos/$slug'
     | '/establecimientos/$slug'
     | '/experiencias_/$slug'
@@ -309,6 +321,7 @@ export interface RootRouteChildren {
   PlanificaTuViajeRoute: typeof PlanificaTuViajeRoute
   QueHacerRoute: typeof QueHacerRoute
   ServiciosRoute: typeof ServiciosRoute
+  AgendaSlugRoute: typeof AgendaSlugRoute
   AtractivosSlugRoute: typeof AtractivosSlugRoute
   EstablecimientosSlugRoute: typeof EstablecimientosSlugRoute
   ExperienciasSlugRoute: typeof ExperienciasSlugRoute
@@ -437,6 +450,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServiciosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agenda_/$slug': {
+      id: '/agenda_/$slug'
+      path: '/agenda/$slug'
+      fullPath: '/agenda/$slug'
+      preLoaderRoute: typeof AgendaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/atractivos/$slug': {
       id: '/atractivos/$slug'
       path: '/atractivos/$slug'
@@ -493,6 +513,7 @@ const rootRouteChildren: RootRouteChildren = {
   PlanificaTuViajeRoute: PlanificaTuViajeRoute,
   QueHacerRoute: QueHacerRoute,
   ServiciosRoute: ServiciosRoute,
+  AgendaSlugRoute: AgendaSlugRoute,
   AtractivosSlugRoute: AtractivosSlugRoute,
   EstablecimientosSlugRoute: EstablecimientosSlugRoute,
   ExperienciasSlugRoute: ExperienciasSlugRoute,
