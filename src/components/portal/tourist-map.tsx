@@ -16,6 +16,7 @@ export default function TouristMap({
   useEffect(() => {
     if (!host.current) return;
     const instance = L.map(host.current, { scrollWheelZoom: false }).setView([-36.63, -56.76], 10);
+    instance.attributionControl.setPrefix(false);
     L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
       maxZoom: 19,
