@@ -83,19 +83,19 @@ function Home() {
           <div className="search-prompt">¿Qué te gustaría hacer?</div>
           <Link className="search-option" to="/alojamientos">
             <BedDouble />
-            ¿Dónde alojarte?
+            <span>¿Dónde alojarte?</span>
           </Link>
           <Link className="search-option" to="/que-hacer">
             <Compass />
-            ¿Qué hacer?
+            <span>¿Qué hacer?</span>
           </Link>
           <Link className="search-option" to="/gastronomia">
             <Utensils />
-            ¿Dónde comer?
+            <span>¿Dónde comer?</span>
           </Link>
           <Link className="search-option" to="/localidades">
             <MapPin />
-            ¿Qué localidad visitar?
+            <span>¿Qué localidad visitar?</span>
           </Link>
           <Button size="icon" className="search-submit" aria-label="Explorar el mapa" asChild>
             <Link to="/mapa-turistico">

@@ -5,3 +5,7 @@
 - [ ] Ampliar con Google Maps: espera la clave de Google Places del usuario.
 - [ ] Base de datos y panel de administración privado: implementación posterior.
 - [ ] Servicios útiles (salud, farmacias, emergencias, transporte) y páginas SEO por localidad y categoría.
+- [x] Portada: subrayado animado en accesos principales; tarjetas de directorio separadas con hover.
+- [ ] Calificaciones de Google y ubicación de los 518 establecimientos en el mapa: espera decisión del usuario sobre usar Google Places (costo).
+- [ ] Fichas ampliadas de lugares imperdibles con galerías: requiere fuentes y fotos verificadas.
+- [ ] Filtros del mapa por localidad y tipo de establecimiento.
