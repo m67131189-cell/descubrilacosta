@@ -617,10 +617,6 @@ export function MapPage() {
             </Suspense>
           </ClientOnly>
         </div>
-        <p className="text-xs text-muted-foreground leading-6 mt-5">
-          Mapa base: OpenStreetMap. Atractivos: Turismo La Costa. Referencias de localidades:
-          Wikipedia. No se muestran prestadores sin coordenadas verificadas.
-        </p>
       </section>
     </>
   );
