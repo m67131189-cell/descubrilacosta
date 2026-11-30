@@ -34,7 +34,7 @@ use the editor.
 ## Application architecture
 
 - Keep verified tourism content in browser-safe data modules separate from page components, so new listings do not require layout changes.
-- Load Leaflet dynamically behind ClientOnly because its imports depend on the browser DOM.
+- Render the tourist map with Google Maps JavaScript (managed connector browser key) behind ClientOnly; the user asked to replace Leaflet/OSM.
 - Keep named sections and entity details in separate TanStack routes; preserve previous published paths with redirects.
 - Use asset pointer JSON imports for destination photography, so media remains managed by the project asset service.
 - Keep director information source-linked and do not turn locality reference coordinates into establishment navigation pins.
