@@ -43,6 +43,9 @@
   --ocean: oklch(0.27 0.06 227);
   --sand: oklch(0.94 0.02 87);
   --nature: oklch(0.48 0.07 154);
+  --map-beach: oklch(0.7 0.14 80);
+  --map-attraction: oklch(0.55 0.14 35);
+  --map-culture: oklch(0.48 0.12 310);
   --destructive: oklch(0.55 0.2 25);
   --shadow-elegant: 0 12px 40px oklch(0.25 0.04 220 / 0.12);
   --hero-shade: linear-gradient(90deg, oklch(0.15 0.055 228 / 0.64), oklch(0.2 0.045 230 / 0.08));
@@ -675,6 +678,17 @@ select {
   background: var(--secondary);
   position: relative;
 }
+.map-category-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+.map-category-dot[data-category="map-beach"] { background: var(--map-beach); }
+.map-category-dot[data-category="map-attraction"] { background: var(--map-attraction); }
+.map-category-dot[data-category="map-culture"] { background: var(--map-culture); }
+.map-category-dot[data-category="nature"] { background: var(--nature); }
 .map-marker {
   background: var(--primary);
   border: 3px solid var(--inverse);

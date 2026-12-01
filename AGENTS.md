@@ -39,3 +39,5 @@ use the editor.
 - Use asset pointer JSON imports for destination photography, so media remains managed by the project asset service.
 - Keep director information source-linked and do not turn locality reference coordinates into establishment navigation pins.
 - Official establishments live in src/data/official-directory.generated.ts, extracted from the six lacosta.tur.ar directories; regenerate it from the source instead of hand-editing rows.
+- Enrich official records offline via the checkpointed Places script, stopping on billing/auth errors; persist only place IDs and time-limited coordinates, not ratings or other Places content, to avoid repeated public billable calls and prohibited caching.
+- Map directory points reuse the official establishment records and accept only exact verified name/street-number/route/locality matches; map filters and selection live in URL search parameters so directory links share the same map state.

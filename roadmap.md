@@ -1,11 +1,11 @@
 # Portal turístico La Costa
 - [x] Agenda Verano 2026-2027 conectada (fichas, filtros y calendario).
 - [x] Directorio oficial completo (restaurantes, cafeterías, balnearios, hoteles, campings, agencias) con directorio por localidad.
-- [ ] Ubicar establecimientos en el mapa: espera coordenadas verificadas (la fuente oficial no las publica).
-- [ ] Ampliar con Google Maps: espera la clave de Google Places del usuario.
+- [ ] Ubicar los 518 establecimientos en el mapa: Google Places devuelve HTTP 402 por falta de créditos; no hay coincidencias verificadas guardadas. Consulta reanudable y conexión al mapa preparadas.
+- [x] Google Maps conectado con clave administrada; mapa real y agrupación de marcadores implementados (carga de Google no verificable en el entorno de pruebas).
 - [ ] Base de datos y panel de administración privado: implementación posterior.
 - [ ] Servicios útiles (salud, farmacias, emergencias, transporte) y páginas SEO por localidad y categoría.
 - [x] Portada: subrayado animado en accesos principales; tarjetas de directorio separadas con hover.
-- [ ] Calificaciones de Google y ubicación de los 518 establecimientos en el mapa: espera decisión del usuario sobre usar Google Places (costo).
+- [ ] Calificaciones de Google: consultas bloqueadas por falta de créditos; su visualización requiere consultas autorizadas y no almacenar calificaciones en archivos permanentes.
 - [ ] Fichas ampliadas de lugares imperdibles con galerías: requiere fuentes y fotos verificadas.
-- [ ] Filtros del mapa por localidad y tipo de establecimiento.
+- [x] Filtros del mapa por localidad y categoría/tipo, con contadores de ubicaciones verificadas; fichas enlazan al mapa cuando existen coordenadas vigentes.

@@ -1,5 +1,5 @@
 import { useState, lazy, Suspense, useMemo } from "react";
-import { Link, ClientOnly } from "@tanstack/react-router";
+import { Link, ClientOnly, getRouteApi } from "@tanstack/react-router";
 import {
   ArrowUpRight,
   MapPin,
@@ -33,7 +33,6 @@ import {
   directoryCategories,
   directoryLinks,
   normalize,
-  mapCategories,
   type TourismItem,
 } from "@/data/tourism";
 import {
@@ -43,6 +42,9 @@ import {
   type Establishment,
 } from "@/data/establishments";
 import { verifiedMapPoints, attractionLocation } from "@/data/map-points";
+import { allMapPoints, availableMapCategories, filterMapPoints, activeGooglePlace, googleMapsPlaceUrl } from "@/data/map-directory";
+import { googlePlaces } from "@/data/google-places.generated";
+const mapRoute = getRouteApi("/mapa-turistico");
 const TouristMap = lazy(() => import("./tourist-map"));
 export function CollectionPage({ kind }: { kind: "localities" | "experiences" | "attractions" }) {
   const [query, setQuery] = useState("");
@@ -375,6 +377,13 @@ export function DirectoryPage({ kind }: { kind: string }) {
                     Cómo llegar <MapPin />
                   </a>
                 </Button>
+                {activeGooglePlace(googlePlaces[item.slug]) ? (
+                  <Button variant="link" asChild className="px-0">
+                    <Link to="/mapa-turistico" search={{ seleccionado: item.slug, localidad: item.locality }}>
+                      Ver en el mapa <MapPin />
+                    </Link>
+                  </Button>
+                ) : <span className="text-xs text-muted-foreground self-center">Ubicación pendiente de verificar</span>}
               </div>
             </article>
           ))}
@@ -432,6 +441,7 @@ export function DirectoryPage({ kind }: { kind: string }) {
   );
 }
 export function EstablishmentPage({ item }: { item: Establishment }) {
+  const place = activeGooglePlace(googlePlaces[item.slug]);
   return (
     <>
       <Cover
@@ -473,6 +483,16 @@ export function EstablishmentPage({ item }: { item: Establishment }) {
           )}
           {item.notes && <p className="mt-4 text-muted-foreground">{item.notes}</p>}
           <div className="detail-links">
+            {place ? (
+              <>
+                <Button variant="outline" asChild>
+                  <Link to="/mapa-turistico" search={{ seleccionado: item.slug, localidad: item.locality }}>Ver en el mapa <MapPin /></Link>
+                </Button>
+                <Button variant="outline" asChild>
+                  <a href={googleMapsPlaceUrl(place.id)} target="_blank" rel="noreferrer">Google Maps <ArrowUpRight /></a>
+                </Button>
+              </>
+            ) : <p className="text-sm">Ubicación pendiente de verificar.</p>}
             {item.whatsapp && (
               <Button asChild>
                 <a href={"https://wa.me/" + item.whatsapp} target="_blank" rel="noreferrer">
@@ -526,22 +546,18 @@ export function EstablishmentPage({ item }: { item: Establishment }) {
   );
 }
 export function MapPage() {
-  const [query, setQuery] = useState("");
-  const [categories, setCategories] = useState<string[]>([
-    "Localidades",
-    "Playas y balnearios",
-    "Atractivos turísticos",
-    "Cultura y museos",
-  ]);
-  const [selected, setSelected] = useState<string | null>(null);
+  const search = mapRoute.useSearch();
+  const navigate = mapRoute.useNavigate();
+  const query = search.q ?? "";
+  const locality = search.localidad ?? "Todas";
+  const categories = search.categorias ? search.categorias.split("|") : availableMapCategories;
+  const selected = search.seleccionado || null;
+  const update = (next: Partial<typeof search>) => {
+    void navigate({ search: (prev) => ({ ...prev, ...next }), replace: true });
+  };
   const points = useMemo(
-    () =>
-      verifiedMapPoints.filter(
-        (p) =>
-          categories.includes(p.category) &&
-          normalize(p.name + " " + (p.locality ?? "")).includes(normalize(query)),
-      ),
-    [categories, query],
+    () => filterMapPoints(allMapPoints, locality, categories, query),
+    [search.categorias, locality, query],
   );
   return (
     <>
@@ -559,23 +575,24 @@ export function MapPage() {
               aria-label="Buscar en el mapa"
               placeholder="Nombre o localidad…"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => update({ q: e.target.value, seleccionado: "" })}
             />
             <div className="mt-4">
-              {mapCategories.map((c) => (
+              <LocalitySelect value={locality} onChange={(value) => update({ localidad: value, seleccionado: "" })} />
+            </div>
+            <div className="mt-4">
+              {availableMapCategories.map((c) => (
                 <label className="map-category" key={c}>
                   <input
                     type="checkbox"
                     checked={categories.includes(c)}
                     onChange={() =>
-                      setCategories((prev) =>
-                        prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c],
-                      )
+                      update({ categorias: (categories.includes(c) ? categories.filter((x) => x !== c) : [...categories, c]).join("|") || "ninguna", seleccionado: "" })
                     }
                   />
                   {c}
                   <span className="text-muted-foreground ml-auto">
-                    {verifiedMapPoints.filter((p) => p.category === c).length}
+                    {filterMapPoints(allMapPoints, locality, [c], query).length}
                   </span>
                 </label>
               ))}
@@ -590,7 +607,7 @@ export function MapPage() {
                   key={p.slug}
                   variant="ghost"
                   className="map-list-item h-auto justify-start whitespace-normal"
-                  onClick={() => setSelected(p.slug)}
+                  onClick={() => update({ seleccionado: p.slug })}
                 >
                   <MapPin />
                   {p.name}

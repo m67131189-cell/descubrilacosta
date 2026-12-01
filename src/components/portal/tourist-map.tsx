@@ -10,11 +10,17 @@ declare global {
   }
 }
 
-const CATEGORY_COLORS: Record<string, string> = {
-  Localidades: "#1f5a70",
-  "Playas y balnearios": "#e0a030",
-  "Atractivos turísticos": "#c2573a",
-  "Cultura y museos": "#6b4c9a",
+const CATEGORY_TOKENS: Record<string, string> = {
+  Localidades: "primary",
+  "Playas y balnearios": "map-beach",
+  Balnearios: "map-beach",
+  "Atractivos turísticos": "map-attraction",
+  "Cultura y museos": "map-culture",
+  Restaurantes: "map-attraction",
+  Cafeterías: "map-attraction",
+  Hoteles: "primary",
+  Campings: "nature",
+  "Agencias de viajes": "map-culture",
 };
 
 let loader: Promise<void> | null = null;
@@ -44,7 +50,7 @@ function markerIcon(color: string): google.maps.Symbol {
     scale: 9,
     fillColor: color,
     fillOpacity: 1,
-    strokeColor: "#ffffff",
+    strokeColor: getComputedStyle(document.documentElement).getPropertyValue("--inverse").trim(),
     strokeWeight: 3,
   };
 }
@@ -67,11 +73,11 @@ function popupContent(point: TourismItem) {
   popup.append(title, description, info);
   const detail = document.createElement("a");
   detail.href =
-    point.category === "Localidades"
+    point.url ?? (point.category === "Localidades"
       ? "/localidades/" + point.slug
       : point.slug === "vivero-cosme-argerich"
         ? (point.source ?? "/que-hacer")
-        : "/atractivos/" + point.slug;
+        : "/atractivos/" + point.slug);
   detail.textContent = "Conocer más →";
   popup.append(detail);
   const open = document.createElement("a");
@@ -126,13 +132,25 @@ export default function TouristMap({ points, selected }: { points: TourismItem[]
       .catch(() => !cancelled && setError(true));
     return () => {
       cancelled = true;
+      clusterer.current?.clearMarkers();
+      clusterer.current?.setMap(null);
+      info.current?.close();
+      markers.current.forEach((marker) => {
+        google.maps.event.clearInstanceListeners(marker);
+        marker.setMap(null);
+      });
+      markers.current.clear();
     };
   }, []);
 
   useEffect(() => {
     if (!ready || !map.current || !clusterer.current) return;
+    info.current?.close();
     clusterer.current.clearMarkers();
-    markers.current.forEach((m) => m.setMap(null));
+    markers.current.forEach((m) => {
+      google.maps.event.clearInstanceListeners(m);
+      m.setMap(null);
+    });
     markers.current.clear();
     const list: google.maps.Marker[] = [];
     for (const point of points) {
@@ -140,7 +158,7 @@ export default function TouristMap({ points, selected }: { points: TourismItem[]
       const marker = new google.maps.Marker({
         position: { lat: point.latitude, lng: point.longitude },
         title: point.name,
-        icon: markerIcon(CATEGORY_COLORS[point.category] ?? "#1f5a70"),
+        icon: markerIcon(getComputedStyle(document.documentElement).getPropertyValue("--" + (CATEGORY_TOKENS[point.category] ?? "primary")).trim()),
       });
       marker.addListener("click", () => {
         info.current?.setContent(popupContent(point));
@@ -150,14 +168,28 @@ export default function TouristMap({ points, selected }: { points: TourismItem[]
       list.push(marker);
     }
     clusterer.current.addMarkers(list);
+    const bounds = new google.maps.LatLngBounds();
+    list.forEach((marker) => {
+      const position = marker.getPosition();
+      if (position) bounds.extend(position);
+    });
+    if (list.length > 1) map.current.fitBounds(bounds, 40);
+    else if (list.length === 1) {
+      const position = list[0]?.getPosition();
+      if (position) {
+        map.current.panTo(position);
+        map.current.setZoom(13);
+      }
+    }
   }, [points, ready]);
 
   useEffect(() => {
     if (!ready || !selected) return;
     const marker = markers.current.get(selected);
-    if (marker && map.current) {
+    const position = marker?.getPosition();
+    if (marker && position && map.current) {
       map.current.setZoom(14);
-      map.current.panTo(marker.getPosition()!);
+      map.current.panTo(position);
       google.maps.event.trigger(marker, "click");
     }
   }, [selected, points, ready]);
@@ -171,10 +203,10 @@ export default function TouristMap({ points, selected }: { points: TourismItem[]
   return (
     <div className="relative">
       <div ref={host} className="map-canvas" aria-label="Mapa interactivo de La Costa" />
-      <ul className="map-legend absolute left-3 bottom-8 bg-white/95 rounded-md shadow-sm px-3 py-2 text-xs space-y-1">
-        {Object.entries(CATEGORY_COLORS).map(([name, color]) => (
+      <ul className="map-legend bg-background border-t px-3 py-2 text-xs flex flex-wrap gap-3">
+        {[...new Set(points.map((p) => p.category))].map((name) => (
           <li key={name} className="flex items-center gap-2">
-            <span className="inline-block size-3 rounded-full border-2 border-white" style={{ background: color }} />
+            <span className="map-category-dot" data-category={CATEGORY_TOKENS[name] ?? "primary"} />
             {name}
           </li>
         ))}
